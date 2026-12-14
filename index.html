@@ -299,12 +299,18 @@ function show(id){(typeof AL=='undefined'?T:AL).forEach(function(t){$(t[0]).clas
 function setMod(m){T=[TC,TP,TM][m];$('nav').innerHTML='';T.forEach(function(t){var b=document.createElement('button');b.textContent=t[1];b.setAttribute('role','tab');b.dataset.t=t[0];b.onclick=function(){show(t[0])};$('nav').appendChild(b)});qa('#mods button').forEach(function(b,i){b.className=i==m?'bb':'ba'});show(T[0][0])}
 $('mods').innerHTML=['Consommateur','Producteur','Marché'].map(function(n,i){return '<button data-m='+i+'>'+n+'</button>'}).join('');qa('#mods button').forEach(function(b,i){b.onclick=function(){setMod(i)}});
 
+var DJP={"p_parcours": [["كريم عندو مخبزة صغيرة. باش يصاوب الخبز كيحتاج الخدمة (الخدامة L) ورأس المال (الفران K). هادو هما عوامل الإنتاج.", ["ما يقدرش يشري فران ثاني دابا، غير يزيد خدامة. هادي أشمن مدة؟", "المدى القصير: على الأقل عامل واحد ثابت. فالمدى الطويل كلشي كيتبدل."], "دالة الإنتاج Q = f(K, L): شحال كننتج بواحد القدر ديال الخدمة ورأس المال."], ["كريم كيزيد خدام مور خدام. حرك الزر وشوف شنو كيجيب كل واحد.", ["فالأول كل خدام كيجيب كثر، ومن بعد؟", "كيجيب قل، حيت الفران والكوزينة محدودين. هادا قانون تناقص الغلة."], "PT: الإنتاج الكلي. PM = PT/L: المتوسط ديال كل خدام. Pm: شنو زاد آخر خدام.", ["ملي Pm سالب، شنو معناه؟", "الخدام الزايد كينقص الإنتاج الكلي."], "3 مناطق: I حتى لماكسيموم PM، و II حتى Pm = 0 وهي المعقولة، و III فيها Pm سالب."], ["باش يصاوب 100 خبزة، يقدر ياخد بزاف ديال الخدامة وفران صغير، أو العكس. هاد الاختيارات كيديرو isoquante.", ["منحنى بعيد على الأصل شنو معناه؟", "إنتاج كثر، حيت استعملنا عوامل كثر."], "المنحنى هابط: إلا نقصنا K خاصنا نزيدو L. الميل هو TMST = PmL / PmK.", ["كيفاش شكل المنحنى؟", "محدب (convexe): كل ما عوضتي K بـ L كيصعاب التعويض."]], ["الخدام بـ 9 دراهم ورأس المال بـ 4. CT = PL·L + PK·K، وهادا خط isocoût.", ["شحال الميل؟", "−9/4: باش تزيد خدام واحد خاصك تنقص 9/4 من رأس المال."]], ["كريم بغا 100 خبزة بأقل تكلفة. قلب على L اللي كيكلف قل.", ["فين كاينة أقل تكلفة؟", "تقريباً L = 33 و K = 75، و CT = 600."], "فالأمثل: TMST = PL/PK، يعني آخر درهم كيعطي نفس الإنتاج فالخدمة وفرأس المال."], ["نفس المثال: Q = 2√(L·K) و PL = 9 و PK = 4 و Q = 100.", ["الخطوة 1: نشتقو على L.", "PmL = √(K/L) و PmK = √(L/K)."], ["الخطوة 2: حسب TMST.", "TMST = K/L = 9/4، يعني K = 9L/4."], ["الخطوة 3: عوض فالمعادلة.", "3L = 100، يعني L ≈ 33,3 و K = 75."], "الخطوة 4: نفس نتيجة اللعبة. و Lagrange كيخدم حتى باش نكبرو الإنتاج بميزانية محددة."], ["كريم عندو تكلفة ثابتة 72 وتكلفة متغيرة. قارن المتوسط CM مع الحدية Cm.", ["ملي Cm قل من CM، شنو كيوقع لـ CM؟", "كينقص. و CM كيكون فالمينيموم ملي Cm = CM."], "CT = CF + CV، و CM = CT/Q، و Cm هي مشتقة CT. التكلفة الثابتة ما كتبانش فـ Cm."], ["كريم كيبيع بثمن السوق P. الربح: π = P·Q − CT(Q).", ["إلا كان Cm قل من P؟", "ينتج كثر، حتى يولي Cm = P."], "الربح كيكون ماكسيموم ملي Cm = P. فالمدى الطويل كيدخلو منافسين حتى الربح يولي صفر."], ["كريم ضاعف كلشي: الفران والخدامة.", ["Q شحال كتضرب؟", "فـ 2 بالضبط: غلة ثابتة. كثر من الضعف: متزايدة، وقل: متناقصة."]]]};
+function djMk(root,id,c,s){if(!DJP[id])return;root.querySelectorAll('.djbar,.dj').forEach(function(e){e.remove()});
+root.insertAdjacentHTML('afterbegin','<div class="djbar" role="group" aria-label="Langue des explications"><button aria-pressed="'+!dj+'">Français</button><button aria-pressed="'+dj+'">Français + دارجة</button></div>');
+root.querySelectorAll('.djbar button').forEach(function(b,i){b.onclick=function(){dj=i==1;try{localStorage.setItem('lamsa_darija',dj?'1':'0')}catch(e){}djMk(root,id,c,s)}});
+if(!dj||c<0)return;var d=DJP[id][c][s],cb=root.querySelector('.cb'),pq=root.querySelector('#pq');
+if(!Array.isArray(d)){if(cb)cb.insertAdjacentHTML('afterend',djBox(d))}else if(pq){pq.insertAdjacentHTML('beforebegin',djBox(d[0]));if(pq.dataset.d)root.querySelector('#px').insertAdjacentHTML('beforeend',djBox(d[1]))}}
 function mkParc(id,L,W){
 var st={d:{}},root=$(id);
 function el(name){return root.querySelector('#'+name)}
 function lst(){
 root.innerHTML='<h2>Commence ici</h2><p>Une histoire, des questions, des essais. On comprend d’abord, les formules arrivent ensuite.</p>'+L.map(function(l,i){return '<button class=opt data-l='+i+'>'+(st.d[i]?'✓ ':'')+(i+1)+'. '+l[0]+'</button>'}).join('');
-root.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){scr(+b.dataset.l,0)}})
+root.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){scr(+b.dataset.l,0)}});djMk(root,id,-1,0)
 }
 function scr(c,s){
 var l=L[c],sc=l[1][s],n=l[1].length,flat=Array.isArray(sc[1])&&typeof sc[2]=='number',q=flat?sc:sc[1],wk=flat?null:sc[2];
@@ -312,7 +318,8 @@ root.innerHTML='<p><button class=ba id=bk>Retour</button></p><div class=bar><i s
 if(wk&&W[wk])W[wk](el('pw'));
 el('bk').onclick=lst;
 el('nx').onclick=function(){if(s==n-1){st.d[c]=1;lst();scrollTo(0,0)}else{scr(c,s+1);scrollTo(0,0)}};
-if(q)root.querySelectorAll('#pq .opt').forEach(function(b){b.onclick=function(){var choices=root.querySelectorAll('#pq .opt'),answer=el('pq');if(answer.dataset.d)return;answer.dataset.d=1;var ok=+b.dataset.o==q[2];b.classList.add(ok?'ok':'no');if(!ok)choices[q[2]].classList.add('ok');el('px').innerHTML=(ok?'Bravo. ':'Pas tout à fait. ')+q[3];el('px').style.display='block';el('nx').disabled=false}})
+if(q)root.querySelectorAll('#pq .opt').forEach(function(b){b.onclick=function(){var choices=root.querySelectorAll('#pq .opt'),answer=el('pq');if(answer.dataset.d)return;answer.dataset.d=1;var ok=+b.dataset.o==q[2];b.classList.add(ok?'ok':'no');if(!ok)choices[q[2]].classList.add('ok');el('px').innerHTML=(ok?'Bravo. ':'Pas tout à fait. ')+q[3];el('px').style.display='block';el('nx').disabled=false;djMk(root,id,c,s)}})
+djMk(root,id,c,s)
 }
 lst()
 }
